@@ -1,0 +1,52 @@
+﻿<Window x:Class="Library.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Library.ViewModels" 
+        xmlns:views="clr-namespace:Library.Views"
+        Title="Библиотека" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen" FontFamily="Arial">
+
+    <Window.Resources>
+        <!--связываю ViewModel книг с View Книг-->
+        <DataTemplate DataType="{x:Type vm:BooksViewModel}">
+            <views:BooksView />
+        </DataTemplate>
+
+        <!--ViewModel Читателей с View Читателей-->
+        <DataTemplate DataType="{x:Type vm:ReadersViewModel}">
+            <views:ReadersView />
+        </DataTemplate>
+
+        <!--ViewModel Выдач с View Выдач-->
+        <DataTemplate DataType="{x:Type vm:LoansViewModel}">
+            <views:LoansView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!--левое меню навигации-->
+        <StackPanel DockPanel.Dock="Left" Width="180" Background="#2C3E50">
+            <TextBlock Text="МЕНЮ" Foreground="White" HorizontalAlignment="Center" Margin="0,20,0,30" FontSize="20" FontWeight="Bold"/>
+
+            <!--кнопки переключения экранов (они там короче привязаны в MainViewModel)-->
+            <Button Content="Книги" Command="{Binding OpenBooksCommand}" Margin="10,5" Height="35"/>
+            <Button Content="Читатели" Command="{Binding OpenReadersCommand}" Margin="10,5" Height="35"/>
+            <Button Content="Выдачи" Command="{Binding OpenLoansCommand}" Margin="10,5" Height="35"/>
+        </StackPanel>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!--шапка с фио пользователя -->
+            <Border Background="#34495E" Padding="15">
+                <TextBlock Text="{Binding CurrentUser}" Foreground="White" HorizontalAlignment="Right" FontSize="16"/>
+            </Border>
+
+            <!--сюда автоматически подставляются UserControl из DataTemplate выше-->
+            <ContentControl Content="{Binding CurrentView}" Grid.Row="1"/>
+        </Grid>
+    </DockPanel>
+</Window>

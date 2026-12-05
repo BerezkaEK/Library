@@ -1,0 +1,17 @@
+﻿<Window x:Class="Library.Views.ReaderFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Читатель" Height="250" Width="400"
+        WindowStartupLocation="CenterOwner" FontFamily="Arial">
+    <DockPanel Margin="20">
+        <Button DockPanel.Dock="Bottom" Content="Сохранить" Click="Save_Click" Height="40" Margin="0,20,0,0" FontSize="14"/>
+
+        <StackPanel>
+            <TextBlock Text="ФИО:" FontSize="14"/>
+            <TextBox x:Name="NameBox" Margin="0,5,0,15" Height="25"/>
+
+            <TextBlock Text="Телефон:" FontSize="14"/>
+            <TextBox x:Name="PhoneBox" Margin="0,5,0,0" Height="25"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

@@ -1,0 +1,27 @@
+﻿<Window x:Class="Library.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library.Views"
+        mc:Ignorable="d"
+         Title="Авторизация" Height="350" Width="400"
+        WindowStartupLocation="CenterScreen" FontFamily="Arial">
+
+    <DockPanel Margin="30">
+        <!--кнопка к низу -->
+        <Button DockPanel.Dock="Bottom" Content="Войти" 
+                Command="{Binding LoginCommand}" 
+                CommandParameter="{Binding ElementName=PasswordBox}"
+                Height="40" FontSize="16" Margin="0,20,0,0"/>
+
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Логин:" FontSize="16" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" Height="30" Margin="0,0,0,15" FontSize="14"/>
+
+            <TextBlock Text="Пароль:" FontSize="16" Margin="0,0,0,5"/>
+            <!--пароль нельзя привязать напрямую, поэтому передеать его через CommandParameter-->
+            <PasswordBox x:Name="PasswordBox" Height="30" FontSize="14"/>
+        </StackPanel>
+    </DockPanel>
+</Window>
