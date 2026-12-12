@@ -1,16 +1,16 @@
-﻿using System;                                                                     
-using System.Collections.Generic;                                                    
-using System.Text;                                                                        
-using Library.Infrastructure;                                                             
-using Library.Models;                                                                       
-using System.Collections.ObjectModel;                                                       
-using System.Linq;                                                                          
-using System.Windows;                                                                       
-using System.Windows.Input;                                                                
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Library.Infrastructure;
+using Library.Models;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
 
-namespace Library.ViewModels                                                              
+namespace Library.ViewModels
 {
-    public class BooksViewModel : ViewModelBase                                           
+    public class BooksViewModel : ViewModelBase
     {
         public ObservableCollection<Book> Books { get; set; }  //коллекция книг
 
@@ -24,19 +24,28 @@ namespace Library.ViewModels
         private string _searchText;                            //текст для поиска 
         public string SearchText                               //поле ввода поиска
         {
-            get => _searchText;                                                             
-            set                                                                             
+            get => _searchText;
+            set
             {
                 _searchText = value;                                                                                                                     //сохраняем текст
                 OnPropertyChanged();                                                                                                                     //обновляем UI
-                LoadBooks();                                   
+                LoadBooks();
             }
         }
 
+        //событие, через которое ViewModel просит View открыть форму --------------------------
+        //если передается null - значит добавление, если объект - редактирование
+
+
+
+
+
+        public event Action<Book> ShowFormRequested;
+
         //команды для кнопок
-        public ICommand AddCommand { get; set; }                                        
-        public ICommand EditCommand { get; set; }                                       
-        public ICommand DeleteCommand { get; set; }                                       
+        public ICommand AddCommand { get; set; }
+        public ICommand EditCommand { get; set; }
+        public ICommand DeleteCommand { get; set; }
 
         public BooksViewModel()                                                                                                                         //конструктор
         {
@@ -49,7 +58,7 @@ namespace Library.ViewModels
         }
 
         //метод загрузки книг из бд
-        private void LoadBooks()
+        public void LoadBooks()
         {
             using (var db = new LibraryContext()) //подключение к бд 
             {
@@ -66,26 +75,23 @@ namespace Library.ViewModels
 
         private void Add(object obj)     //добавление
         {
-            //передаем null в окно формы (добавление)
-            var window = new Views.BookFormWindow(null);                                                                                                //создаем окно
-            if (window.ShowDialog() == true) LoadBooks();                                   //обновляем, если сохранили  (шоу диалог ждет, пока окно закроют и там уже сохраняет или нет)
+                                                                                                                //ViewModel больше не создает окна
+            ShowFormRequested?.Invoke(null);                                                                    //она просто вызывает событие и передает null (означает добавление)
         }
-
+         
         private void Edit(object obj)    //редактирование
         {
-            //передать выбранную книгу для редактирования
-            var window = new Views.BookFormWindow(SelectedBook);                                                                                        //передаем книгу
-            if (window.ShowDialog() == true) LoadBooks();                                                                                               //обновляем
+            ShowFormRequested?.Invoke(SelectedBook);                                                            //вызываем событие и передаем выбранную книгу для редактирования
         }
 
         private void Delete(object obj)   //удаление
         {
-            if (MessageBox.Show("Удалить книгу?", "Вопрос", MessageBoxButton.YesNo) == MessageBoxResult.Yes) 
+            if (MessageBox.Show("Удалить книгу?", "Вопрос", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
                 using (var db = new LibraryContext())                                                                                                   //подкля к бд
                 {
                     db.Books.Remove(db.Books.Find(SelectedBook.Id));                                                                                    //найти книгу по ID и удалить
-                    db.SaveChanges();                                                  
+                    db.SaveChanges();
                 }
                 LoadBooks();                                                                                                                            //обнова таблицы
             }

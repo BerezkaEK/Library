@@ -4,14 +4,14 @@
         Title="Читатель" Height="250" Width="400"
         WindowStartupLocation="CenterOwner" FontFamily="Arial">
     <DockPanel Margin="20">
-        <Button DockPanel.Dock="Bottom" Content="Сохранить" Click="Save_Click" Height="40" Margin="0,20,0,0" FontSize="14"/>
+        <Button DockPanel.Dock="Bottom" Content="Сохранить" Command="{Binding SaveCommand}" Height="40" Margin="0,20,0,0" FontSize="14"/>
 
         <StackPanel>
             <TextBlock Text="ФИО:" FontSize="14"/>
-            <TextBox x:Name="NameBox" Margin="0,5,0,15" Height="25"/>
+            <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,15" Height="25"/>
 
             <TextBlock Text="Телефон:" FontSize="14"/>
-            <TextBox x:Name="PhoneBox" Margin="0,5,0,0" Height="25"/>
+            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0" Height="25"/>
         </StackPanel>
     </DockPanel>
 </Window>
